@@ -7,6 +7,10 @@ ARG USERNAME=vscode
 ARG USER_UID=1000
 ARG USER_GID=1000
 
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN set -eu; \
     group_name="${USERNAME}"; \
     existing_user="$(getent passwd "${USER_UID}" | cut -d: -f1 || true)"; \
