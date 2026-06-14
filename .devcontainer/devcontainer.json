@@ -1,0 +1,43 @@
+{
+  "name": "sona-iot",
+  // This devcontainer layer is built on top of the prebuilt BASE_IMAGE tag.
+  // Build it first with: ./scripts/build-devcontainer-base.sh
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+    "args": {
+      "BASE_IMAGE": "sona-stm32-base:0.1.0"
+    }
+  },
+  "remoteUser": "vscode",
+  "updateRemoteUserUID": true,
+  "workspaceFolder": "/workspaces/sona-iot",
+  "mounts": [
+    "source=/dev/bus/usb,target=/dev/bus/usb,type=bind"
+  ],
+  "runArgs": [
+    "--init",
+    "--device-cgroup-rule=c 189:* rmw"
+  ],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "files.associations": {
+          "*.lb": "python"
+        }
+      },
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cpptools-extension-pack",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-vscode.cmake-tools",
+        "marus25.cortex-debug",
+        "ms-python.python",
+        "llvm-vs-code-extensions.vscode-clangd"
+      ]
+    }
+  },
+  "postCreateCommand": "./scripts/bootstrap.sh"
+}
