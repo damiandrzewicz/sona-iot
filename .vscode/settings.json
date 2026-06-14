@@ -1,0 +1,47 @@
+{
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "files.associations": {
+    "*.lb": "python"
+  },
+  "search.exclude": {
+    "**/build": true,
+    "**/out": true,
+    "**/.sconsign.dblite": true
+  },
+  "files.exclude": {
+    "**/.devcontainer": true,
+    // "**/out": true,
+    "**/.sconsign.dblite": true
+  },
+  "cmake.sourceDirectory": [
+    "${workspaceFolder}/app/smoke-nucleo-f446re",
+    "${workspaceFolder}/app/smoke-nucleo-l011k4",
+    "${workspaceFolder}/app/smoke-nucleo-l432kc"
+  ],
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.configureOnEdit": true,
+  "cmake.buildBeforeRun": false,
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  "cmake.exportCompileCommandsFile": true,
+  "cmake.setBuildTargetSameAsLaunchTarget": true,
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "file": "docs/commit-message-guidelines.md"
+    }
+  ],
+  "cmake.debugConfig": {
+    "type": "cortex-debug",
+    "request": "launch",
+    "servertype": "openocd",
+    "toolchainPrefix": "arm-none-eabi",
+    "runToEntryPoint": "main",
+    "cwd": "${command:cmake.getLaunchTargetDirectory}",
+    "configFiles": [
+      "${command:cmake.getLaunchTargetDirectory}/../../../modm/openocd.cfg"
+    ]
+  },
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "C_Cpp.default.compilerPath": "/opt/xpack-arm-none-eabi-gcc-14.2.1-1.1/bin/arm-none-eabi-g++",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/compile_commands.json"
+}
