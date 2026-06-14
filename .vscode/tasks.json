@@ -1,0 +1,161 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "devcontainer: Build base image",
+      "type": "shell",
+      "command": "./scripts/build-devcontainer-base.sh",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "modm: Regenerate project files",
+      "type": "shell",
+      "command": "lbuild build",
+      "options": {
+        "cwd": "${command:cmake.getLaunchTargetDirectory}/../../.."
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "cmake: Configure selected preset",
+      "type": "shell",
+      "command": "cmake --preset ${command:cmake.activeConfigurePresetName}",
+      "options": {
+        "cwd": "${command:cmake.getLaunchTargetDirectory}/../../.."
+      },
+      "dependsOn": [
+        "modm: Regenerate project files"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "cmake: Build selected launch target",
+      "type": "shell",
+      "command": "cmake --build ${command:cmake.getLaunchTargetDirectory} --target ${command:cmake.launchTargetName}",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "dependsOn": [
+        "cmake: Configure selected preset"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": {
+        "owner": "cpp",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      "label": "cmake: Build selected target",
+      "type": "shell",
+      "command": "cmake --build ${command:cmake.getLaunchTargetDirectory} --target ${command:cmake.buildTargetName}",
+      "dependsOn": [
+        "cmake: Configure selected preset"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": {
+        "owner": "cpp",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^(.*):(\\d+):(\\d+):\\s+(warning|error):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      "label": "cmake: Flash selected target",
+      "type": "shell",
+      "command": "cmake --build ${command:cmake.getLaunchTargetDirectory} --target program",
+      "dependsOn": [
+        "cmake: Configure selected preset"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "cmake: Clean selected preset",
+      "type": "shell",
+      "command": "cmake --build ${command:cmake.getLaunchTargetDirectory} --target clean",
+      "dependsOn": [
+        "cmake: Configure selected preset"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "cmake: Show current selection",
+      "type": "shell",
+      "command": "printf 'Selected app: %s\\nConfigure preset: %s\\nBuild target: %s\\nLaunch target: %s\\nCompiler: %s\\nToolchain file: %s\\nLaunch target directory: %s\\n' '${command:cmake.getLaunchTargetDirectory}/../../..' '${command:cmake.activeConfigurePresetName}' '${command:cmake.buildTargetName}' '${command:cmake.launchTargetName}' '${input:cmakeCCompiler}' '${input:cmakeToolchainFile}' '${command:cmake.getLaunchTargetDirectory}'",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "cmakeCCompiler",
+      "type": "command",
+      "command": "cmake.cacheVariable",
+      "args": {
+        "name": "CMAKE_C_COMPILER",
+        "default": "<not configured>"
+      }
+    },
+    {
+      "id": "cmakeToolchainFile",
+      "type": "command",
+      "command": "cmake.cacheVariable",
+      "args": {
+        "name": "CMAKE_TOOLCHAIN_FILE",
+        "default": "<not configured>"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug selected CMake target",
+      "cwd": "${command:cmake.getLaunchTargetDirectory}",
+      "executable": "${command:cmake.getLaunchTargetPath}",
+      "request": "launch",
+      "type": "cortex-debug",
+      "servertype": "openocd",
+      "toolchainPrefix": "arm-none-eabi",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "svdFile": "${command:cmake.getLaunchTargetDirectory}/../../../svd/device.svd",
+      "configFiles": [
+        "${command:cmake.getLaunchTargetDirectory}/../../../modm/openocd.cfg"
+      ],
+      "preLaunchTask": "cmake: Build selected launch target",
+      "postStartSessionCommands": [
+        "monitor reset halt"
+      ],
+      "showDevDebugOutput": "none"
+    },
+    {
+      "name": "Flash and Debug selected CMake target",
+      "cwd": "${command:cmake.getLaunchTargetDirectory}",
+      "executable": "${command:cmake.getLaunchTargetPath}",
+      "request": "launch",
+      "type": "cortex-debug",
+      "servertype": "openocd",
+      "toolchainPrefix": "arm-none-eabi",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "loadFiles": [],
+      "svdFile": "${command:cmake.getLaunchTargetDirectory}/../../../svd/device.svd",
+      "configFiles": [
+        "${command:cmake.getLaunchTargetDirectory}/../../../modm/openocd.cfg"
+      ],
+      "preLaunchTask": "cmake: Flash selected target",
+      "postStartSessionCommands": [
+        "monitor reset halt"
+      ],
+      "showDevDebugOutput": "none"
+    }
+  ]
+}
