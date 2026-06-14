@@ -1,0 +1,16 @@
+**/build/
+**/.sconsign.dblite
+**/compile_commands.json
+**/*.o
+**/*.a
+**/*.elf
+**/*.bin
+**/*.hex
+**/*.map
+**/*.lst
+**/*.log
+**/out/
+**/.vscode/
+!/.vscode/
+!/.vscode/settings.json
+!/.vscode/tasks.json
